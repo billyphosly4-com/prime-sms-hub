@@ -13,15 +13,15 @@ app.use(cors({
 
 app.use(express.json());
 
-// SMS-Verification API configuration
-const SMS_API_KEY = '14116c57b517d10524c853749c23228c';
-const SMS_API_URL = 'https://api.sms-acktiwator.com/stubs/handler_api.php';
+// SMS-Verification API configuration (use environment variables in production)
+const SMS_API_KEY = process.env.SMS_VERIFICATION_API_KEY || 'REPLACE_SMS_VERIFICATION_API_KEY';
+const SMS_API_URL = process.env.SMS_VERIFICATION_API_URL || 'https://api.sms-acktiwator.com/stubs/handler_api.php';
 
 console.log('\n' + '='.repeat(50));
 console.log('SMS-VERIFICATION SERVER RUNNING');
 console.log('='.repeat(50));
 console.log(`Port: ${PORT}`);
-console.log(`API Key: ${SMS_API_KEY.substring(0, 8)}...`);
+console.log('API Key: [REDACTED]');
 console.log('='.repeat(50));
 // Helper function
 // Unique runtime marker to verify this file is the one being executed
